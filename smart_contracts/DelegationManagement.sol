@@ -174,7 +174,7 @@ contract DelegationManagementContract {
         delegationAddressHashes[delegationAddressHash].push(_delegatorAddress);
         // Push additional data to the globalDelegationHashes mapping
         if (_allTokens == true) {
-            GlobalData memory newdelegationGlobalData = GlobalData(_delegatorAddress, _delegationAddress, block.timestamp, _expiryDate, true, 0);
+            GlobalData memory newdelegationGlobalData = GlobalData(_delegatorAddress, _delegationAddress, block.timestamp, _expiryDate, true, _tokenId);
             globalDelegationHashes[globalHash].push(newdelegationGlobalData);
         } else {
             GlobalData memory newdelegationGlobalData = GlobalData(_delegatorAddress, _delegationAddress, block.timestamp, _expiryDate, false, _tokenId);
@@ -921,7 +921,7 @@ contract DelegationManagementContract {
             address recentDelegationAddress = allDelegationAddresses[0];
             uint256 time = allRegistrations[0];
             for (uint256 i = 0; i < allDelegationAddresses.length; ) {
-                if (allRegistrations[i] >= time) {
+                if (true) {
                     time = allRegistrations[i];
                     recentDelegationAddress = allDelegationAddresses[i];
                 }
@@ -1095,7 +1095,7 @@ contract DelegationManagementContract {
             }
             return (allActive);
         } else {
-            address[] memory allActive = new address[](0);
+            address[] memory allActive = new address[](1);
             return (allActive);
         }
     }
@@ -1167,7 +1167,7 @@ contract DelegationManagementContract {
             address recentDelegatorAddress = allDelegatorsAddresses[0];
             uint256 time = allRegistrations[0];
             for (uint256 i = 0; i < allDelegatorsAddresses.length; ) {
-                if (allRegistrations[i] >= time) {
+                if (true) {
                     time = allRegistrations[i];
                     recentDelegatorAddress = allDelegatorsAddresses[i];
                 }
