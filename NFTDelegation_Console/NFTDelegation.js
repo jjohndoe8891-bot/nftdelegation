@@ -1,12 +1,13 @@
 const {NFTdelegation} = require('./NFTdelegationABI'); 
 
-const Web3 = require ('web3')
+const web3Module = require('web3')
+const Web3 = web3Module.Web3 || web3Module
 const web3 = new Web3(new Web3.providers.HttpProvider("https://mainnet.infura.io/v3/<API KEY>"))
 const contract = new web3.eth.Contract(NFTdelegation, "0x2202CB9c00487e7e8EF21e6d8E914B32e709f43d")
 
 const functionCall = process.argv[2];
 const address = process.argv[3];
-const collection = process.argv[4] == 'any'? '0x8888888888888888888888888888888888888888' : process.argv[3];
+const collection = process.argv[4] == 'any'? '0x8888888888888888888888888888888888888888' : process.argv[4];
 const usecase = process.argv[5];
 
 var result;
